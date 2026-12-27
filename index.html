@@ -171,7 +171,7 @@
         <p class="text-3xl font-extrabold text-white my-3">$29 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
         <p class="text-xs text-slate-300 mb-6">Acceso ilimitado a Edge-Validator + Prop-Firm Auditor y exportación MQL5.</p>
         <button onclick="abrirModalPago('Plan Trader Pro (Edge-Validator + Prop-Firm Auditor)', '$29 USD')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-lg text-sm transition">
-          Activar con USDT / Zelle
+          Activar con USDT / Binance Pay
         </button>
       </div>
 
@@ -180,7 +180,7 @@
         <p class="text-3xl font-extrabold text-white my-3">$49 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
         <p class="text-xs text-slate-400 mb-6">Incluye Edge-Validator, Prop-Firm Auditor y acceso completo a QuantAlphaIA.</p>
         <button onclick="abrirModalPago('Suite Completa (3 Herramientas)', '$49 USD')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">
-          Activar con USDT / Zelle
+          Activar con USDT / Binance Pay
         </button>
       </div>
     </div>
@@ -195,16 +195,16 @@
 
       <div class="space-y-3 text-xs text-slate-300 bg-slate-950 p-4 rounded-xl border border-slate-800 mb-5">
         <div>
-          <span class="font-bold text-white block">1. USDT (Red TRC20 / BEP20):</span>
-          <code class="text-emerald-400 select-all break-all">COLOCA_AQUI_TU_DIRECCION_WALLET_USDT</code>
+          <span class="font-bold text-white block">1. USDT (Red Solana / SPL):</span>
+          <code class="text-emerald-400 select-all break-all">GULetB3j6BSTyTssLQit333WQmMzkNuSGY7JkiRYJ5bW</code>
+          <span class="block text-[11px] text-slate-500 mt-1">Haz clic sobre la dirección para seleccionarla y copiarla completa.</span>
         </div>
-        <div class="pt-2 border-t border-slate-800">
-          <span class="font-bold text-white block">2. Binance Pay ID:</span>
-          <code class="text-amber-400 select-all">COLOCA_AQUI_TU_BINANCE_PAY_ID</code>
-        </div>
-        <div class="pt-2 border-t border-slate-800">
-          <span class="font-bold text-white block">3. Zelle (USD):</span>
-          <code class="text-sky-400 select-all">COLOCA_AQUI_TU_CORREO_ZELLE</code>
+        <div class="pt-3 border-t border-slate-800 text-center">
+          <span class="font-bold text-white block mb-2 text-left">2. Binance Pay (Escanea el Código QR directo):</span>
+          <div class="bg-white p-2.5 rounded-xl inline-block shadow-md">
+            <img src="qr-binance.png" alt="Código QR Binance Pay" class="w-44 h-44 object-contain mx-auto" />
+          </div>
+          <span class="block text-[11px] text-amber-400 mt-1.5">Abre tu app de Binance -> Escanear QR -> Envía el monto del plan.</span>
         </div>
       </div>
 
@@ -213,11 +213,11 @@
       </p>
 
       <div class="flex flex-col sm:flex-row gap-3">
-        <a id="btnConfirmarTelegram" href="https://t.me" target="_blank" class="flex-1 text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Enviar Comprobante por Telegram
+        <a id="btnConfirmarWhatsApp" href="https://wa.me" target="_blank" class="flex-1 text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
+          Confirmar / Pedir QR por WhatsApp
         </a>
-        <a id="btnConfirmarEmail" href="mailto:tu.correo@ejemplo.com" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-sm transition">
-          Enviar por Correo
+        <a id="btnConfirmarTelegram" href="https://t.me" target="_blank" class="flex-1 text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
+          Contactar por Telegram
         </a>
       </div>
     </div>
@@ -255,6 +255,8 @@
   <script>
     function abrirModalPago(plan, precio) {
       document.getElementById('modalPlanTitulo').innerText = plan + ' — ' + precio;
+      const msg = encodeURIComponent('Hola, quiero activar ' + plan + ' (' + precio + ') en QuantLab Tools. Te envio mi comprobante / solicito el QR de Binance Pay.');
+      document.getElementById('btnConfirmarWhatsApp').href = 'https://wa.me' + msg;
       document.getElementById('modalPago').classList.remove('hidden');
     }
     function cerrarModalPago() {
