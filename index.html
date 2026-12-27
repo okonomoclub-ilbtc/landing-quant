@@ -98,21 +98,20 @@
 
     <div class="split-row">
       <div class="split-text">
-        <span class="eyebrow">02 · Mejora guiada</span>
-        <h3>No solo te dice si falla: te indica qué modificar para la siguiente prueba.</h3>
-        <p>La mayoría de programas te muestran una tabla fría y te dejan sin saber qué cambiar. <strong>Edge-Validator</strong> detecta dónde pierde dinero tu estrategia y te sugiere ajustes concretos antes de volver a simular.</p>
-        <a href="https://streamlit.app" target="_blank" class="btn-primary" style="margin-top:8px;">Probar Gratis 7 Días →</a>
+        <span class="eyebrow">02 · Flujo de trabajo en 4 capas</span>
+        <h3>No solo te dice si falla: te guía capa por capa qué modificar antes de operar.</h3>
+        <p><strong>Edge-Validator</strong> combina exploración estadística previa con auditoría cuantitativa forense en una sola ruta lineal, sin obligarte a programar ni a configurar fórmulas complejas.</p>
+        <p>Si tu idea no pasa los filtros, diagnostica dónde pierde dinero y qué ajustar para tu siguiente prueba.</p>
+        <a href="https://streamlit.app" target="_blank" class="btn-primary" style="margin-top:8px;">Probar Flujo Completo Gratis →</a>
       </div>
 
       <div class="visual-card">
-        <h4 style="font-size:1rem; margin-bottom:14px; color:#fff;">Auditoría Cuantitativa Forense (6 Filtros)</h4>
-        <ul class="feat-list" style="margin-bottom:0;">
-          <li><strong>1. Test del Mono (1,000 permutaciones):</strong> Comprueba si tu regla supera al azar puro o es simple suerte.</li>
-          <li><strong>2. Deflated Sharpe Ratio (DSR):</strong> Penaliza la minería de datos y el sobreajuste por múltiples pruebas.</li>
-          <li><strong>3. Régimen Fractal de Hurst:</strong> Verifica si la lógica de tu estrategia coincide con el comportamiento real del activo.</li>
-          <li><strong>4. Walk-Forward &amp; Bóveda OOS:</strong> Valida la estabilidad en ventanas fuera de muestra sin sesgos futuros.</li>
-          <li><strong>5. Tolerancia de Comisiones (BEST):</strong> Calcula cuánto spread y deslizamiento soporta tu sistema antes de perder dinero.</li>
-          <li><strong>6. Simulación Monte Carlo &amp; MT5:</strong> Proyecta rachas adversas y exporta tu código listo para MetaTrader 5.</li>
+        <h4 style="font-size:1rem; margin-bottom:14px; color:#fff;">Ruta de Validación Integrada (Capas y Filtros)</h4>
+        <ul class="feat-list" style="margin-bottom:0; font-size:0.84rem;">
+          <li><strong>Capa 1 · Radiografía del Activo (AED In-Sample):</strong> Mide autocorrelación, IBS y RSI(2) en el 70% inicial para saber si el activo revierte o sigue tendencia, sellando el 30% OOS.</li>
+          <li><strong>Capa 2 · Causalidad y Meseta Paramétrica:</strong> Ejecuta 25 cortes anti <em>look-ahead</em> y evalúa vecinos de parámetros para descartar sobreajuste.</li>
+          <li><strong>Capa 3 · Filtros Forenses y Bóveda OOS:</strong> Aplica <strong>Test del Mono</strong> (1,000 permutaciones), <strong>Deflated Sharpe Ratio</strong>, <strong>Hurst</strong>, <strong>Walk-Forward</strong> y estrés de comisiones reales.</li>
+          <li><strong>Capa 4 · Exportación Lista para Ejecutar:</strong> Genera el informe técnico descargable, código Pine Script y Expert Advisor <strong>MetaTrader 5 (.mq5 / .set)</strong>.</li>
         </ul>
       </div>
     </div>
@@ -133,10 +132,10 @@
           <h3>Edge-Validator</h3>
           <p>Escribe tus reglas en español y comprueba en segundos si superan al azar tras comisiones reales, con sugerencias concretas de ajuste.</p>
           <ul class="feat-list">
-            <li>✓ Sin código ni hojas de Excel</li>
+            <li>✓ Radiografía AED In-Sample + Bóveda OOS</li>
             <li>✓ Test del Mono + Deflated Sharpe Ratio</li>
-            <li>✓ Régimen de Hurst + Walk-Forward</li>
-            <li>✓ Exportación a MetaTrader 5 (.mq5)</li>
+            <li>✓ Régimen de Hurst + Walk-Forward + BEST</li>
+            <li>✓ Exportación Pine Script y MT5 (.mq5)</li>
           </ul>
         </div>
         <a href="https://streamlit.app" target="_blank" class="btn-primary" style="text-align:center;">Entrar Gratis 7 Días</a>
