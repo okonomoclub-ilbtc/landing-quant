@@ -4,250 +4,349 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuantLab Tools | Valida tus reglas antes de arriesgar capital real</title>
-  <meta name="description" content="Herramientas cuantitativas sin código para traders discrecionales y cuentas de fondeo. Prueba tus reglas contra datos y comisiones reales en segundos." />
+  <meta name="description" content="Software cuantitativo sin código para traders discrecionales y cuentas de fondeo. Prueba tus reglas contra datos y comisiones reales en segundos." />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060913;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.07) 0%, transparent 40%);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 12px 40px -15px rgba(16, 185, 129, 0.18);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+<body class="text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-  <!-- Barra Superior -->
-  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
-        <span class="inline-block w-3 h-3 rounded-full bg-emerald-400"></span>
-        QuantLab <span class="text-emerald-400">Tools</span>
+  <!-- Navbar Flotante -->
+  <header class="sticky top-0 z-40 bg-[#060913]/85 backdrop-blur-md border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+        QuantLab <span class="text-emerald-400 font-semibold">Tools</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
-        <a href="#problema" class="hover:text-white transition">Por qué fallan las pruebas en vivo</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#diagnostico" class="hover:text-white transition">Cómo funciona</a>
         <a href="#herramientas" class="hover:text-white transition">Herramientas</a>
-        <a href="#planes" class="hover:text-white transition">Acceso y Precios</a>
+        <a href="#planes" class="hover:text-white transition">Planes</a>
       </nav>
-      <a href="https://streamlit.app" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-lg transition">
+      <a href="https://streamlit.app" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
         Probar Gratis 7 Días
       </a>
     </div>
   </header>
 
-  <!-- Hero Section (Enfoque Espejo del Trader - Protagonista = Tú) -->
-  <section class="max-w-5xl mx-auto px-4 pt-16 pb-20 text-center">
-    <div class="inline-block px-3 py-1 mb-6 text-xs font-medium tracking-wider uppercase rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-      Software Cuantitativo · Sin Cursos · Sin Programar
+  <!-- Hero Section + Vista Previa Terminal -->
+  <section class="max-w-6xl mx-auto px-5 pt-14 pb-20">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 text-xs font-semibold tracking-wide uppercase rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Software Cuantitativo · Sin Código · Sin Cursos
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+          Tu cuenta real no es un <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">laboratorio de pruebas</span>.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+          Escribe tu estrategia en lenguaje normal, sométela a datos y comisiones reales en segundos, y descubre <strong class="text-white font-semibold">qué modificar antes de arriesgar un solo dólar</strong>.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="https://streamlit.app" target="_blank" class="w-full sm:w-auto text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-4 rounded-xl text-sm sm:text-base transition shadow-xl shadow-emerald-500/20">
+            Probar Edge-Validator Gratis →
+          </a>
+          <a href="#planes" class="w-full sm:w-auto text-center bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-semibold px-7 py-4 rounded-xl text-sm sm:text-base transition">
+            Ver Planes Directos
+          </a>
+        </div>
+        <p class="mt-4 text-xs text-slate-500">Acceso con Google o correo electrónico · 7 días gratis sin tarjeta</p>
+      </div>
+
+      <!-- Tarjeta Visual Estética: Simulador de Diagnóstico -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-2xl p-6 shadow-2xl border border-slate-700/60 relative overflow-hidden">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-mono text-slate-400 ml-2">edge-validator.app</span>
+            </div>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">DIAGNÓSTICO IA</span>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <div class="bg-slate-950/90 p-3.5 rounded-xl border border-slate-800/90 font-mono text-slate-300">
+              <span class="text-slate-500 block mb-1">// Regla escrita en español:</span>
+              "Comprar si precio &gt; SMA 200 y RSI(2) &lt; 15; salir cuando cierre &gt; SMA 5"
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center font-mono">
+              <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                <span class="text-[10px] text-slate-500 block">PROFIT FACTOR</span>
+                <span class="text-base font-bold text-emerald-400">1.93</span>
+              </div>
+              <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                <span class="text-[10px] text-slate-500 block">VS. AZAR</span>
+                <span class="text-base font-bold text-sky-400">99.0%</span>
+              </div>
+              <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                <span class="text-[10px] text-slate-500 block">MAX DD</span>
+                <span class="text-base font-bold text-amber-400">10.2%</span>
+              </div>
+            </div>
+
+            <div class="bg-emerald-500/10 border border-emerald-500/25 p-3.5 rounded-xl text-slate-200 leading-relaxed">
+              <strong class="text-emerald-400 block mb-0.5">✓ Sugerencia de Ajuste Detectada:</strong>
+              Añadir filtro de cierre diario (<span class="font-mono text-emerald-300">IBS &lt; 0.30</span>) reduce el drawdown en un 36% tras descontar comisiones reales.
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-      Tu cuenta real no es un <span class="text-emerald-400">laboratorio de pruebas</span>.
-    </h1>
-    <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-300 leading-relaxed mb-10">
-      Deja de adivinar frente al gráfico. Escribe tu estrategia en lenguaje normal, sométela a datos y comisiones reales en segundos, y descubre <strong class="text-white">qué modificar antes de arriesgar un solo dólar</strong>.
-    </p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="https://streamlit.app" target="_blank" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition shadow-lg shadow-emerald-500/20">
-        Probar Edge-Validator Gratis (7 Días)
-      </a>
-      <a href="#planes" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold px-8 py-4 rounded-xl text-base transition">
-        Ver Planes y Activación Directa
-      </a>
-    </div>
-    <p class="mt-4 text-xs text-slate-400">Acceso inmediato con Google o correo electrónico · Sin tarjeta de crédito para la prueba</p>
   </section>
 
-  <!-- Contraste Directo: Rutina Actual vs Operar con Respaldo -->
-  <section id="problema" class="max-w-6xl mx-auto px-4 py-16 border-t border-slate-800/80">
+  <!-- Contraste Directo -->
+  <section id="diagnostico" class="max-w-6xl mx-auto px-5 py-16 border-t border-slate-800/60">
     <div class="text-center mb-12">
-      <h2 class="text-2xl md:text-4xl font-bold text-white mb-4">Saber leer el gráfico no alcanza si operas a ojo</h2>
-      <p class="text-slate-400 max-w-2xl mx-auto">La diferencia entre dudar frente a cada vela o ejecutar con calma está en medir tus reglas antes de entrar al mercado.</p>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3">Saber leer el gráfico no alcanza si operas a ojo</h2>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">La diferencia entre dudar frente a cada vela o ejecutar con tranquilidad está en medir tus reglas antes de entrar al mercado.</p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="bg-slate-900/60 border border-rose-500/20 rounded-2xl p-8">
-        <h3 class="text-lg font-bold text-rose-400 mb-4 flex items-center gap-2">
-          <span>✕</span> Tu rutina actual (Probando en vivo)
-        </h3>
-        <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
-          <li>• Miras 15 velas hacia atrás en TradingView y entras en real creyendo que tienes un método sólido.</li>
-          <li>• Vienen 4 pérdidas seguidas, te entra la duda, mueves el Stop Loss o abandonas la estrategia justo antes de que se recupere.</li>
-          <li>• Pagas evaluaciones de fondeo sin saber si tus lotajes o comisiones reales destruyen tu cuenta en una mala racha.</li>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-7 border-rose-500/20">
+        <div class="inline-flex items-center gap-2 text-rose-400 font-bold text-base mb-4">
+          <span class="w-6 h-6 rounded-lg bg-rose-500/10 flex items-center justify-center text-xs">✕</span>
+          Tu rutina actual (Probando en vivo)
+        </div>
+        <ul class="space-y-3.5 text-slate-300 text-sm leading-relaxed">
+          <li class="flex gap-2.5"><span class="text-rose-400">•</span> Miras 15 velas hacia atrás en TradingView y abres operaciones reales creyendo que tienes un método sólido.</li>
+          <li class="flex gap-2.5"><span class="text-rose-400">•</span> Vienen 4 pérdidas seguidas, te entra la duda, mueves el Stop Loss o abandonas la idea justo antes de que recupere.</li>
+          <li class="flex gap-2.5"><span class="text-rose-400">•</span> Pagas exámenes de fondeo sin saber si tus lotajes o comisiones reales destruyen tu cuenta en una mala racha.</li>
         </ul>
       </div>
 
-      <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-8">
-        <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">
-          <span>✓</span> Operando con respaldo de datos
-        </h3>
-        <ul class="space-y-4 text-slate-300 text-sm leading-relaxed">
-          <li>• Escribes tu regla en español normal —sin Python ni Excel— y simulas años de historia con spread y comisiones reales.</li>
-          <li>• Si la idea falla, <strong class="text-white">la herramienta te indica qué ajustar</strong> para la siguiente prueba (y si no sirve, te ahorra perder dinero en real).</li>
-          <li>• Auditas tu historial de MetaTrader 5 antes de arriesgar capital en una cuenta de fondeo.</li>
+      <div class="glass-card rounded-2xl p-7 border-emerald-500/30">
+        <div class="inline-flex items-center gap-2 text-emerald-400 font-bold text-base mb-4">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/10 flex items-center justify-center text-xs">✓</span>
+          Operando con respaldo de datos
+        </div>
+        <ul class="space-y-3.5 text-slate-300 text-sm leading-relaxed">
+          <li class="flex gap-2.5"><span class="text-emerald-400">•</span> Escribes tu regla en español normal —sin Python ni Excel— y simulas años de historia con spread y comisiones reales.</li>
+          <li class="flex gap-2.5"><span class="text-emerald-400">•</span> Si la idea falla, <strong class="text-white">la app te indica qué modificar</strong> para la siguiente prueba (y si no sirve, te ahorra perder dinero en real).</li>
+          <li class="flex gap-2.5"><span class="text-emerald-400">•</span> Auditas tu historial de MetaTrader 5 antes de arriesgar capital en una cuenta de fondeo.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- Catálogo de las 3 Herramientas -->
-  <section id="herramientas" class="max-w-6xl mx-auto px-4 py-16 border-t border-slate-800/80">
+  <section id="herramientas" class="max-w-6xl mx-auto px-5 py-16 border-t border-slate-800/60">
     <div class="text-center mb-14">
-      <h2 class="text-2xl md:text-4xl font-bold text-white mb-4">3 Herramientas Especializadas. Cero Relleno.</h2>
-      <p class="text-slate-400 max-w-2xl mx-auto">Cada aplicación resuelve un punto crítico de tu operativa diaria sin obligarte a comprar cursos ni aprender a programar.</p>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3">3 Herramientas Especializadas. Cero Relleno.</h2>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Software directo al grano para validar estrategias, auditar cuentas de fondeo y filtrar el régimen del mercado.</p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-8">
-      <!-- App 1: Edge-Validator -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-7 flex flex-col justify-between hover:border-emerald-500/40 transition">
+    <div class="grid md:grid-cols-3 gap-7">
+      <!-- App 1 -->
+      <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Para Traders Discrecionales</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Traders Discrecionales</span>
           <h3 class="text-2xl font-bold text-white mt-2 mb-3">Edge-Validator</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-5">
-            Escribe tus reglas de entrada y salida en lenguaje normal. Comprueba en segundos si tu estrategia supera al azar tras comisiones reales, verifica ausencia de sesgos futuros y recibe sugerencias concretas de ajuste.
+            Escribe tus reglas en lenguaje normal. Comprueba en segundos si tu estrategia supera al azar tras comisiones reales, verifica ausencia de sesgos futuros y recibe sugerencias concretas de ajuste.
           </p>
-          <ul class="text-xs text-slate-400 space-y-2 mb-6">
-            <li>✓ Análisis exploratorio previo (AED In-Sample)</li>
-            <li>✓ Bóveda Out-of-Sample sellada + Test del Mono</li>
-            <li>✓ Exportación directa a Expert Advisor (.mq5)</li>
+          <ul class="text-xs text-slate-400 space-y-2 mb-7 font-mono">
+            <li>+ Exploración previa (AED In-Sample)</li>
+            <li>+ Bóveda OOS sellada + Test del Mono</li>
+            <li>+ Exportación directa a MT5 (.mq5)</li>
           </ul>
         </div>
         <a href="https://streamlit.app" target="_blank" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Abrir Edge-Validator →
+          Probar Edge-Validator →
         </a>
       </div>
 
-      <!-- App 2: Prop-Firm Auditor -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-7 flex flex-col justify-between hover:border-sky-500/40 transition">
+      <!-- App 2 -->
+      <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Para Cuentas de Fondeo</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Cuentas de Fondeo</span>
           <h3 class="text-2xl font-bold text-white mt-2 mb-3">Prop-Firm Auditor</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-5">
-            Sube tu historial exportado de MetaTrader 5 (Excel, HTML o PDF) y las reglas de tu firma de fondeo. Detecta al instante si tus rachas o variaciones de lotaje violarán el drawdown máximo antes de pagar otro examen.
+            Sube tu historial exportado de MetaTrader 5 (Excel, HTML o PDF) y las reglas de tu empresa de fondeo. Descubre si tus rachas o cambios de lotaje violarán el drawdown antes de pagar otro examen.
           </p>
-          <ul class="text-xs text-slate-400 space-y-2 mb-6">
-            <li>✓ Lectura automática de reportes MT5 y contratos PDF</li>
-            <li>✓ Simulación Monte Carlo de supervivencia en fondeo</li>
-            <li>✓ Reporte ejecutivo descargable en Markdown/PDF</li>
+          <ul class="text-xs text-slate-400 space-y-2 mb-7 font-mono">
+            <li>+ Lectura automática de MT5 y PDFs</li>
+            <li>+ Simulación Monte Carlo de supervivencia</li>
+            <li>+ Reporte ejecutivo descargable</li>
           </ul>
         </div>
         <button onclick="abrirModalPago('Prop-Firm Auditor', '$29 / mes')" class="w-full text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Solicitar Acceso Directo →
+          Activar Acceso Directo →
         </button>
       </div>
 
-      <!-- App 3: QuantAlphaIA -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-7 flex flex-col justify-between hover:border-amber-500/40 transition">
+      <!-- App 3 -->
+      <div class="glass-card rounded-2xl p-7 flex flex-col justify-between transition duration-300">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Para Carteras Cripto</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Carteras Cripto</span>
           <h3 class="text-2xl font-bold text-white mt-2 mb-3">QuantAlphaIA</h3>
           <p class="text-sm text-slate-300 leading-relaxed mb-5">
-            Motor cuantitativo diario para Bitcoin y principales criptoactivos. Mide el régimen estructural del mercado y apaga automáticamente las entradas largas cuando el mercado entra en fase bajista o sin liquidez.
+            Motor cuantitativo diario para Bitcoin y principales criptoactivos. Mide el régimen estructural del mercado y apaga automáticamente las entradas largas en fases bajistas o sin volumen.
           </p>
-          <ul class="text-xs text-slate-400 space-y-2 mb-6">
-            <li>✓ Filtro objetivo de régimen alcista vs. bajista</li>
-            <li>✓ Dimensionamiento por riesgo controlado (Kelly Fraccional)</li>
-            <li>✓ Señales diarias auditadas al cierre 00:00 UTC</li>
+          <ul class="text-xs text-slate-400 space-y-2 mb-7 font-mono">
+            <li>+ Filtro de régimen alcista vs. bajista</li>
+            <li>+ Dimensionamiento Kelly Fraccional</li>
+            <li>+ Protocolo diario al cierre 00:00 UTC</li>
           </ul>
         </div>
         <button onclick="abrirModalPago('QuantAlphaIA', '$39 / mes')" class="w-full text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Solicitar Acceso Directo →
+          Activar Acceso Directo →
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Planes y Pagos Directos Sin Bloqueos Regionales -->
-  <section id="planes" class="max-w-5xl mx-auto px-4 py-16 border-t border-slate-800/80">
+  <!-- Planes -->
+  <section id="planes" class="max-w-5xl mx-auto px-5 py-16 border-t border-slate-800/60">
     <div class="text-center mb-12">
-      <h2 class="text-2xl md:text-4xl font-bold text-white mb-4">Acceso Transparente y Activación Directa</h2>
-      <p class="text-slate-400 max-w-2xl mx-auto">Empieza gratis por 7 días. Si te aporta claridad y protege tu capital, activa tu pase mensual sin contratos ni intermediarios.</p>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3">Acceso Transparente y Sin Intermediarios</h2>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Comienza gratis por 7 días. Cuando compruebes su valor en tu operativa, activa tu licencia mensual de forma directa.</p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-        <h3 class="text-lg font-bold text-white">Prueba Beta</h3>
-        <p class="text-3xl font-extrabold text-emerald-400 my-3">$0 <span class="text-xs font-normal text-slate-400">/ 7 días</span></p>
-        <p class="text-xs text-slate-400 mb-6">Ideal para probar tu estrategia principal en Edge-Validator hoy mismo.</p>
-        <a href="https://streamlit.app" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+    <div class="grid md:grid-cols-3 gap-6 items-stretch">
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Prueba Beta</h3>
+          <p class="text-3xl font-extrabold text-emerald-400 my-3">$0 <span class="text-xs font-normal text-slate-400">/ 7 días</span></p>
+          <p class="text-xs text-slate-400 mb-6 leading-relaxed">Prueba tu estrategia principal en Edge-Validator con acceso completo por 7 días.</p>
+        </div>
+        <a href="https://streamlit.app" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-sm transition">
           Entrar Gratis
         </a>
       </div>
 
-      <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl p-6 relative">
-        <span class="absolute -top-3 right-4 bg-emerald-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">MÁS ELEGIDO</span>
-        <h3 class="text-lg font-bold text-white">Plan Trader Pro</h3>
-        <p class="text-3xl font-extrabold text-white my-3">$29 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
-        <p class="text-xs text-slate-300 mb-6">Acceso ilimitado a Edge-Validator + Prop-Firm Auditor y exportación MQL5.</p>
-        <button onclick="abrirModalPago('Plan Trader Pro (Edge-Validator + Prop-Firm Auditor)', '$29 USD')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-lg text-sm transition">
-          Activar con USDT / Binance Pay
+      <div class="bg-slate-900/90 border-2 border-emerald-500 rounded-2xl p-6 relative flex flex-col justify-between shadow-2xl shadow-emerald-500/10">
+        <span class="absolute -top-3 right-4 bg-emerald-500 text-slate-950 text-[10px] font-extrabold tracking-wider uppercase px-3 py-0.5 rounded-full">Más Elegido</span>
+        <div>
+          <h3 class="text-lg font-bold text-white">Plan Trader Pro</h3>
+          <p class="text-3xl font-extrabold text-white my-3">$29 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
+          <p class="text-xs text-slate-300 mb-6 leading-relaxed">Uso ilimitado de Edge-Validator + Prop-Firm Auditor y exportación de EAs para MetaTrader 5.</p>
+        </div>
+        <button onclick="abrirModalPago('Plan Trader Pro (Edge-Validator + Prop-Firm Auditor)', '$29 USD')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
+          Activar Plan Pro
         </button>
       </div>
 
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
-        <h3 class="text-lg font-bold text-white">Suite Completa</h3>
-        <p class="text-3xl font-extrabold text-white my-3">$49 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
-        <p class="text-xs text-slate-400 mb-6">Incluye Edge-Validator, Prop-Firm Auditor y acceso completo a QuantAlphaIA.</p>
-        <button onclick="abrirModalPago('Suite Completa (3 Herramientas)', '$49 USD')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">
-          Activar con USDT / Binance Pay
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Suite Completa</h3>
+          <p class="text-3xl font-extrabold text-white my-3">$49 <span class="text-xs font-normal text-slate-400">/ mes</span></p>
+          <p class="text-xs text-slate-400 mb-6 leading-relaxed">Incluye las 3 herramientas: Edge-Validator, Prop-Firm Auditor y QuantAlphaIA.</p>
+        </div>
+        <button onclick="abrirModalPago('Suite Completa (3 Herramientas)', '$49 USD')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-sm transition">
+          Activar Suite Completa
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Modal de Pago Directo (USDT TRC20/BEP20 · Binance Pay · Zelle) -->
+  <!-- Modal de Pago con Opciones Ocultas / Desplegables bajo Selección -->
   <div id="modalPago" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
-      <button onclick="cerrarModalPago()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
-      <h3 class="text-xl font-bold text-white mb-1">Activación Directa Sin Bloqueos</h3>
-      <p id="modalPlanTitulo" class="text-sm text-emerald-400 font-semibold mb-4">Plan seleccionado</p>
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button onclick="cerrarModalPago()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      <h3 class="text-lg font-bold text-white">Activación Directa</h3>
+      <p id="modalPlanTitulo" class="text-xs text-emerald-400 font-semibold mt-0.5 mb-5">Plan seleccionado</p>
 
-      <div class="space-y-3 text-xs text-slate-300 bg-slate-950 p-4 rounded-xl border border-slate-800 mb-5">
-        <div>
-          <span class="font-bold text-white block">1. USDT (Red Solana / SPL):</span>
-          <code class="text-emerald-400 select-all break-all">GULetB3j6BSTyTssLQit333WQmMzkNuSGY7JkiRYJ5bW</code>
-          <span class="block text-[11px] text-slate-500 mt-1">Haz clic sobre la dirección para seleccionarla y copiarla completa.</span>
-        </div>
-        <div class="pt-3 border-t border-slate-800 text-center">
-          <span class="font-bold text-white block mb-2 text-left">2. Binance Pay (Escanea el Código QR directo):</span>
-          <div class="bg-white p-2.5 rounded-xl inline-block shadow-md">
-            <img src="qr-binance.png" alt="Código QR Binance Pay" class="w-44 h-44 object-contain mx-auto" />
-          </div>
-          <span class="block text-[11px] text-amber-400 mt-1.5">Abre tu app de Binance -> Escanear QR -> Envía el monto del plan.</span>
+      <p class="text-xs text-slate-400 mb-3">Selecciona tu método de pago preferido para desplegar los datos:</p>
+
+      <!-- Botones Selectores de Método de Pago -->
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button id="tabBtnUsdt" onclick="seleccionarMetodoPago('usdt')" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-emerald-500/60 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> USDT (Solana)
+        </button>
+        <button id="tabBtnBinance" onclick="seleccionarMetodoPago('binance')" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-950 hover:border-amber-400/60 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Binance Pay QR
+        </button>
+      </div>
+
+      <!-- Panel Oculto 1: USDT Solana -->
+      <div id="panelUsdt" class="hidden bg-slate-950 border border-emerald-500/30 rounded-xl p-4 mb-4 text-xs">
+        <span class="text-slate-400 block mb-1.5">Envía el monto exacto en <strong class="text-white">USDT (Red Solana / SPL)</strong>:</span>
+        <div class="flex items-center justify-between gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+          <code id="walletUsdtText" class="text-emerald-400 font-mono text-[11px] break-all select-all">GULetB3j6BSTyTssLQit333WQmMzkNuSGY7JkiRYJ5bW</code>
+          <button onclick="copiarWallet()" id="btnCopiarWallet" class="shrink-0 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold px-2.5 py-1.5 rounded-md text-[11px] transition">
+            Copiar
+          </button>
         </div>
       </div>
 
-      <p class="text-xs text-slate-400 mb-4">
-        Tras realizar el envío, haz clic abajo para enviarnos tu comprobante y tu correo de acceso. Activamos tu licencia en menos de 15 minutos.
+      <!-- Panel Oculto 2: Binance Pay QR Compacto -->
+      <div id="panelBinance" class="hidden bg-slate-950 border border-amber-400/30 rounded-xl p-4 mb-4 text-center">
+        <span class="text-xs text-slate-300 block mb-2.5">Escanea desde tu app de <strong class="text-amber-400">Binance Pay</strong>:</span>
+        <div class="bg-white p-2 rounded-xl inline-block shadow">
+          <img src="qr-binance.png" alt="QR Binance Pay" class="w-36 h-36 object-contain mx-auto" />
+        </div>
+        <span class="block text-[11px] text-slate-400 mt-2">Envía el monto del plan y confirma abajo.</span>
+      </div>
+
+      <p class="text-[11px] text-slate-400 mb-4 leading-relaxed">
+        Una vez realizado el pago, envíanos tu comprobante junto con tu correo de registro para activar tu acceso en minutos.
       </p>
 
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a id="btnConfirmarWhatsApp" href="https://wa.me" target="_blank" class="flex-1 text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Confirmar / Pedir QR por WhatsApp
-        </a>
-        <a id="btnConfirmarTelegram" href="https://t.me" target="_blank" class="flex-1 text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
-          Contactar por Telegram
-        </a>
-      </div>
+      <a id="btnConfirmarWhatsApp" href="https://wa.me" target="_blank" class="block w-full text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm transition">
+        Confirmar Pago por WhatsApp →
+      </a>
     </div>
   </div>
 
-  <!-- Banner de Cookies -->
-  <div id="cookieBanner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-40 bg-slate-900 border border-slate-700 p-4 rounded-xl shadow-2xl text-xs text-slate-300">
-    <p class="mb-3">
-      🍪 Utilizamos cookies técnicas estrictamente necesarias para mejorar la navegación y gestionar tu sesión en nuestras aplicaciones. Consulta nuestra <a href="privacidad.html" class="text-emerald-400 underline">Política de Privacidad</a>.
+  <!-- Banner de Cookies Discreto -->
+  <div id="cookieBanner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-40 glass-card border border-slate-700 p-4 rounded-xl shadow-2xl text-xs text-slate-300">
+    <p class="mb-3 leading-relaxed">
+      🍪 Usamos cookies técnicas necesarias para tu sesión. Revisa nuestra <a href="privacidad.html" class="text-emerald-400 underline">Política de Privacidad</a>.
     </p>
-    <div class="flex justify-end gap-2">
+    <div class="flex justify-end">
       <button onclick="aceptarCookies()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-1.5 rounded-lg transition">
-        Aceptar
+        Entendido
       </button>
     </div>
   </div>
 
-  <!-- Footer Legal Completo -->
-  <footer class="border-t border-slate-800 bg-slate-950 py-12 px-4 text-xs text-slate-400">
+  <!-- Footer Legal -->
+  <footer class="border-t border-slate-800/70 bg-[#04070f] py-12 px-5 text-xs text-slate-400">
     <div class="max-w-6xl mx-auto space-y-6">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div class="font-bold text-white text-sm">QuantLab Tools © 2026</div>
         <div class="flex flex-wrap gap-6">
-          <a href="privacidad.html" class="hover:text-white transition">Política de Privacidad y Cookies</a>
-          <a href="terminos.html" class="hover:text-white transition">Términos de Uso y Descargo de Riesgo</a>
-          <a href="https://streamlit.app" target="_blank" class="hover:text-white transition">Acceso App</a>
+          <a href="privacidad.html" class="hover:text-white transition">Privacidad y Cookies</a>
+          <a href="terminos.html" class="hover:text-white transition">Términos y Riesgo</a>
+          <a href="https://streamlit.app" target="_blank" class="hover:text-white transition">App</a>
         </div>
       </div>
       <p class="leading-relaxed text-slate-500">
-        <strong>Descargo de Riesgo:</strong> QuantLab Tools ofrece exclusivamente herramientas tecnológicas de análisis estadístico, simulación histórica y auditoría de reportes. Ninguna de nuestras aplicaciones constituye asesoría financiera, recomendación de inversión, señal de compra/venta ni gestión de capital. Operar en mercados financieros conlleva un alto riesgo de pérdida y los resultados simulados en el pasado no garantizan rendimientos futuros.
+        <strong>Descargo de Riesgo:</strong> QuantLab Tools provee exclusivamente software de simulación histórica y análisis estadístico. Ninguna de nuestras herramientas constituye asesoría financiera, señal de inversión ni gestión de capital. Operar en mercados financieros conlleva riesgo de pérdida y los resultados simulados no garantizan rendimientos futuros.
       </p>
     </div>
   </footer>
@@ -255,17 +354,54 @@
   <script>
     function abrirModalPago(plan, precio) {
       document.getElementById('modalPlanTitulo').innerText = plan + ' — ' + precio;
-      const msg = encodeURIComponent('Hola, quiero activar ' + plan + ' (' + precio + ') en QuantLab Tools. Te envio mi comprobante / solicito el QR de Binance Pay.');
+      // Mantener ambos paneles ocultos hasta que el usuario elija
+      document.getElementById('panelUsdt').classList.add('hidden');
+      document.getElementById('panelBinance').classList.add('hidden');
+      document.getElementById('tabBtnUsdt').classList.remove('border-emerald-500', 'bg-emerald-500/10');
+      document.getElementById('tabBtnBinance').classList.remove('border-amber-400', 'bg-amber-400/10');
+
+      const msg = encodeURIComponent('Hola, quiero activar ' + plan + ' (' + precio + ') en QuantLab Tools. Aquí te envío mi comprobante y mi correo de acceso:');
       document.getElementById('btnConfirmarWhatsApp').href = 'https://wa.me' + msg;
       document.getElementById('modalPago').classList.remove('hidden');
     }
+
+    function seleccionarMetodoPago(metodo) {
+      const pUsdt = document.getElementById('panelUsdt');
+      const pBin = document.getElementById('panelBinance');
+      const bUsdt = document.getElementById('tabBtnUsdt');
+      const bBin = document.getElementById('tabBtnBinance');
+
+      pUsdt.classList.add('hidden');
+      pBin.classList.add('hidden');
+      bUsdt.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+      bBin.classList.remove('border-amber-400', 'bg-amber-400/10');
+
+      if (metodo === 'usdt') {
+        pUsdt.classList.remove('hidden');
+        bUsdt.classList.add('border-emerald-500', 'bg-emerald-500/10');
+      } else if (metodo === 'binance') {
+        pBin.classList.remove('hidden');
+        bBin.classList.add('border-amber-400', 'bg-amber-400/10');
+      }
+    }
+
+    function copiarWallet() {
+      const addr = document.getElementById('walletUsdtText').innerText;
+      navigator.clipboard.writeText(addr);
+      const btn = document.getElementById('btnCopiarWallet');
+      btn.innerText = '¡Copiada!';
+      setTimeout(() => { btn.innerText = 'Copiar'; }, 2000);
+    }
+
     function cerrarModalPago() {
       document.getElementById('modalPago').classList.add('hidden');
     }
+
     function aceptarCookies() {
       localStorage.setItem('ql_cookies_ok', '1');
       document.getElementById('cookieBanner').style.display = 'none';
     }
+
     if (localStorage.getItem('ql_cookies_ok') === '1') {
       document.getElementById('cookieBanner').style.display = 'none';
     }
